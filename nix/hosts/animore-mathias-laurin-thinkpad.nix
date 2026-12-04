@@ -10,6 +10,7 @@
       "claude"
       "containers"
       "gcloud"
+      "slack"
     ];
   };
 
