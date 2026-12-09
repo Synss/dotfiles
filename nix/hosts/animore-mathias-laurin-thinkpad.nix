@@ -8,6 +8,7 @@
     modules = [
       "bazel"
       "claude"
+      "chrome"
       "containers"
       "gcloud"
       "slack"
