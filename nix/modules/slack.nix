@@ -1,6 +1,6 @@
-{ pkgs, lib, ... }:
+{ pkgs, ... }:
 {
-  nixpkgs.config.allowUnfreePredicate = pkg: lib.getName pkg == "slack";
+  unfreePackages = [ "slack" ];
 
   # Slack's sandbox needs user namespaces, which Ubuntu only allows to
   # apps with an AppArmor profile. Ubuntu's profile only covers /usr/lib.
