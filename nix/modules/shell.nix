@@ -1,20 +1,24 @@
 {
   pkgs,
   lib,
+  sys,
   dotfilesDir,
   ...
 }:
 {
   home.sessionVariables.SHELL = "${pkgs.zsh}/bin/zsh";
 
-  home.packages = with pkgs; [
-    fd
-    glow
-    ripgrep
-    ruby
-    vivid
-    zsh
-  ];
+  home.packages =
+    with pkgs;
+    [
+      fd
+      glow
+      ripgrep
+      ruby
+      vivid
+      zsh
+    ]
+    ++ sys.onLinux xclip;
 
   programs = {
     zsh = {
