@@ -11,6 +11,7 @@
     fd
     glow
     ripgrep
+    ruby
     vivid
     zsh
   ];
@@ -20,6 +21,12 @@
       enable = true;
       autosuggestion.enable = true;
       fastSyntaxHighlighting.enable = true;
+      # path_helper in /etc/zprofile moves inherited Nix paths behind /usr/bin.
+      profileExtra = ''
+        for p in ''${=NIX_PROFILES}; do path=("$p/bin" $path); done
+        unset p
+        typeset -U path
+      '';
       initContent =
         with lib;
         mkMerge [
