@@ -3,7 +3,7 @@
   "attribution": {
     "commit": "",
     "pr": "",
-    "sessionUrl": ""
+    "sessionUrl": false
   },
   "permissions": {
     "allow": [
@@ -57,7 +57,7 @@
       }
     ]
   },
-  "promptSuggestionEnabled": false,
+  "promptSuggestionEnabled": true,
   "tui": "default",
   "editorMode": "vim",
   "outputStyle": "Concise"
