@@ -12,7 +12,7 @@ let
       docker
       docker-credential-helpers
       k3d
-      kubectl
+      (lib.hiPrio kubectl)
       tilt
     ]
     ++ sys.onLinux pkgs.k3s;
