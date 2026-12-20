@@ -7,11 +7,11 @@
 }:
 stdenv.mkDerivation rec {
   pname = "actions-languageserver";
-  version = "0.3.61";
+  version = "0.3.62";
 
   src = fetchurl {
     url = "https://registry.npmjs.org/@actions/languageserver/-/languageserver-${version}.tgz";
-    hash = "sha256-0VJyUGTGT4YtpRWM1jDUxnlz7ftYvauqRAVP/vA7nQM=";
+    hash = "sha256-+M43wGNxyNd+sd+arzXgWyHm2hwnwBrdwBLACJ0aA1A=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
