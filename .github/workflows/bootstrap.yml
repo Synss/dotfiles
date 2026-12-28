@@ -13,6 +13,25 @@ on:
   workflow_dispatch:
 
 jobs:
+  fetch-wget:
+    name: fetch with wget only
+    runs-on: ubuntu-latest
+    container: ubuntu:latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install wget without curl
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends wget ca-certificates
+          ! command -v curl
+      - name: Fetch the Nix installer
+        shell: bash
+        run: |
+          source <(sed '$d' tools/bootstrap.sh)
+          fetch https://install.determinate.systems/nix > "$RUNNER_TEMP/nix-installer.sh"
+          grep -q nix-installer "$RUNNER_TEMP/nix-installer.sh"
   build:
     strategy:
       matrix:

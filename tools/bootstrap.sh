@@ -38,9 +38,21 @@ log() {
 		"$(date -u +%FT%TZ)" "$level" "$event" "${*:+ $*}"
 }
 
+fetch() {
+	local url="$1"
+	if command -v curl &>/dev/null; then
+		curl --proto '=https' --tlsv1.2 -sSf -L "$url"
+	elif command -v wget &>/dev/null; then
+		wget --https-only --secure-protocol=TLSv1_2 -qO- "$url"
+	else
+		log error fetch_failed reason=no_curl_or_wget
+		return 1
+	fi
+}
+
 install_nix() {
 	log info step_start step=install_nix
-	curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install ${CI:+--no-confirm}
+	fetch https://install.determinate.systems/nix | sh -s -- install ${CI:+--no-confirm}
 	# shellcheck disable=SC1091
 	. /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
 	log info step_ok step=install_nix
