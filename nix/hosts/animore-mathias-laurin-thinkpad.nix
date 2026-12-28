@@ -7,6 +7,7 @@
     dir = ../modules;
     modules = [
       "bazel"
+      "cable-uhid-bridge"
       "claude"
       "chrome"
       "containers"
