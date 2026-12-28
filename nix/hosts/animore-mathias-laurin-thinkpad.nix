@@ -10,6 +10,7 @@
       "claude"
       "chrome"
       "containers"
+      "firefox"
       "gcloud"
       "mousepad"
       "slack"
