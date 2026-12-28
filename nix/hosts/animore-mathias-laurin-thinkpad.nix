@@ -11,6 +11,7 @@
       "chrome"
       "containers"
       "gcloud"
+      "mousepad"
       "slack"
     ];
   };
