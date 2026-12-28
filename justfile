@@ -19,7 +19,7 @@ update:
 [private]
 update-overlays:
     #!/usr/bin/env -S bash -euo pipefail
-    update_pkg() {
+    update_npm_pkg() {
         local nix_file="$1"
         local npm_pkg="$2"
 
@@ -43,8 +43,41 @@ update-overlays:
         echo "bumped $npm_pkg $current → $latest"
     }
 
-    update_pkg nix/packages/actions-languageserver/package.nix   "@actions/languageserver"
-    update_pkg nix/packages/ansible-language-server/package.nix  "@ansible/ansible-language-server"
+    update_cargo_pkg() {
+        local nix_file="$1"
+        local repo="$2"
+        local attr="$3"
+
+        local current
+        current=$(perl -ne 'print "$1\n" and exit if /version = "(.*)";/' "$nix_file")
+
+        local latest
+        latest=$(git ls-remote --tags --refs --sort=-v:refname "https://github.com/$repo" 'v*' |
+            sed -n '1s|.*refs/tags/v||p')
+
+        [ "$current" = "$latest" ] && return
+
+        local src_hash
+        src_hash=$(nix flake prefetch --json "github:$repo/v$latest" | jq -r '.hash')
+
+        local fake_hash="sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+        perl -i -pe "s/version = \"\Q$current\E\"/version = \"$latest\"/;
+                     s|hash = \"sha256-[^\"]*\"|hash = \"$src_hash\"|;
+                     s|cargoHash = \"sha256-[^\"]*\"|cargoHash = \"$fake_hash\"|" "$nix_file"
+
+        local cargo_hash
+        cargo_hash=$(nix build --no-link ".#homeConfigurations.{{ hostname }}.pkgs.$attr.cargoDeps" 2>&1 |
+            perl -ne 'print $1 if /got:\s+(sha256-\S+)/' || true)
+        [ -n "$cargo_hash" ] || { echo "no cargoHash for $attr" >&2; exit 1; }
+
+        perl -i -pe "s|\Q$fake_hash\E|$cargo_hash|" "$nix_file"
+
+        echo "bumped $repo $current → $latest"
+    }
+
+    update_npm_pkg   nix/packages/actions-languageserver/package.nix   "@actions/languageserver"
+    update_npm_pkg   nix/packages/ansible-language-server/package.nix  "@ansible/ansible-language-server"
+    update_cargo_pkg nix/packages/cable-uhid-bridge/package.nix        baseman70/cable-uhid-bridge cable-uhid-bridge
 
 [private]
 build:
