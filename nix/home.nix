@@ -8,6 +8,8 @@
   ...
 }:
 {
+  imports = [ ./modules/post-install.nix ];
+
   options.unfreePackages = lib.mkOption {
     type = lib.types.listOf lib.types.str;
     default = [ ];

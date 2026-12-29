@@ -73,11 +73,8 @@ in
     lib.concatMapStrings shortcut (lib.attrNames colima.profiles)
   );
 
-  home.activation.rosetta = lib.mkIf (colima.enable && usesRosetta) (
-    lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-      if [ ! -e ${rosettaRuntime} ]; then
-        warnEcho "Rosetta is missing: softwareupdate --install-rosetta --agree-to-license"
-      fi
-    ''
-  );
+  postInstall.rosetta = lib.mkIf (colima.enable && usesRosetta) {
+    check = "[ -e ${rosettaRuntime} ]";
+    message = "softwareupdate --install-rosetta --agree-to-license";
+  };
 }

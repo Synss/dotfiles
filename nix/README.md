@@ -25,3 +25,7 @@ in `hosts.nix`.
   its own directory as `package.nix`. `update` bumps their version and hash
   against the npm registry.
 - `scripts/` are installed as git subcommands.
+- Manual steps that need root, such as AppArmor profiles or udev rules, are
+  declared as `postInstall.<name>` in the module that needs them. `switch`
+  prints the instructions of every step whose check fails. Nothing runs them
+  automatically.
