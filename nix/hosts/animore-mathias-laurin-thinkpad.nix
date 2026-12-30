@@ -15,6 +15,7 @@
       "gcloud"
       "mousepad"
       "slack"
+      "sshpass"
     ];
   };
 
