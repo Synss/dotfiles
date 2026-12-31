@@ -1,5 +1,7 @@
 vim.g.mapleader = " "
 
+local augroup = vim.api.nvim_create_augroup("init", { clear = true })
+
 -- Options
 
 vim.opt.list = true
@@ -68,6 +70,7 @@ map_nav("<C-l>", "l", "Go to right window")
 -- Windows
 
 vim.api.nvim_create_autocmd({ "WinEnter", "BufWinEnter" }, {
+	group = augroup,
 	callback = function()
 		if vim.bo.buftype == "" then
 			vim.wo.number = true
@@ -79,6 +82,7 @@ vim.api.nvim_create_autocmd({ "WinEnter", "BufWinEnter" }, {
 })
 
 vim.api.nvim_create_autocmd("WinLeave", {
+	group = augroup,
 	callback = function()
 		vim.wo.number = false
 		vim.wo.relativenumber = false
@@ -112,6 +116,7 @@ end, { desc = "Remove trailing whitespace" })
 vim.keymap.set("n", "<Leader>t", "<Cmd>terminal<CR>", { desc = "Terminal" })
 
 vim.api.nvim_create_autocmd("TermOpen", {
+	group = augroup,
 	callback = function() vim.wo.scrolloff = 0 end,
 })
 
@@ -134,6 +139,7 @@ if vim.fn.exists("##TextPutPost") == 1 then
 	-- Requires https://github.com/neovim/neovim/pull/39741
 	---@diagnostic disable-next-line: param-type-mismatch
 	vim.api.nvim_create_autocmd("TextPutPost", {
+		group = augroup,
 		callback = function()
 			if not vim.bo.modifiable then return end
 			local first = vim.fn.line("'[")
