@@ -135,6 +135,7 @@ if vim.fn.exists("##TextPutPost") == 1 then
 	---@diagnostic disable-next-line: param-type-mismatch
 	vim.api.nvim_create_autocmd("TextPutPost", {
 		callback = function()
+			if not vim.bo.modifiable then return end
 			local first = vim.fn.line("'[")
 			local last = vim.fn.line("']")
 			vim.schedule(function()
