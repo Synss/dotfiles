@@ -95,12 +95,6 @@ news:
 switch:
     home-manager switch --flake ".#{{ hostname }}"
 
-sync-claude:
-    #!/usr/bin/env -S bash -euo pipefail
-    tmp=$(mktemp)
-    jq -s '.[0] * .[1]' ~/.claude/settings.json claude/settings.json > "$tmp"
-    mv "$tmp" ~/.claude/settings.json
-
 check-lsp:
     nvim --headless -c "checkhealth vim.lsp" -c "qa!"
 
