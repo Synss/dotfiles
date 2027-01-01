@@ -5,8 +5,10 @@ Global Claude Code config.
 - `CLAUDE.md` is symlinked to `~/.claude/CLAUDE.md`.
 - `hooks/` is symlinked to `~/.claude/hooks/`.
 - `skills/<skill>` are symlinked to `~/.claude/skills/<skill>`.
-- `settings.json` is merged into `~/.claude/settings.json` by `just
-  sync-claude`, since Claude Code rewrites that file in place.
+- `settings.json` is merged into `~/.claude/settings.json` by `just switch`,
+  since Claude Code rewrites that file in place. Lists are replaced, not
+  merged. Keys missing from the repository are kept.
+- Claude Code itself is installed outside Nix.
 
 ## Tests
 

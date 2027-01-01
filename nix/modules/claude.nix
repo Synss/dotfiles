@@ -10,6 +10,13 @@ let
   );
 in
 {
+  programs.claude-code = {
+    enable = true;
+    package = null;
+    mutableSettings = true;
+    settings = lib.importJSON ../../claude/settings.json;
+  };
+
   home.file = {
     ".claude/CLAUDE.md" = mkLink "claude/CLAUDE.md";
     ".claude/hooks" = mkLink "claude/hooks";

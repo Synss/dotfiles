@@ -19,8 +19,8 @@ in `hosts.nix`.
   else.
 - `bootstrap` installs Nix if it is missing. Restart the shell and run it again.
 - Configs are symlinked out of the store back into the repository, so edits
-  apply without a rebuild. `~/.claude/settings.json` is copied instead, because
-  Claude Code rewrites it in place. `sync-claude` copies it back.
+  apply without a rebuild. `~/.claude/settings.json` is the exception, see
+  [`claude/README.md`](../claude/README.md).
 - `packages/` holds derivations for packages that are not in nixpkgs, each in
   its own directory as `package.nix`. `update` bumps their version and hash
   against the npm registry.
